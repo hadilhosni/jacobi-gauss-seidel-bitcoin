@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Numérique - Méthodes Itératives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🪙 Bitcoin Trading & Analysis Platform</h1>
+                <p>Application d'Analyse Numérique - Méthodes Itératives & Systèmes Linéaires</p>
+            </div>
+        </header>
+
+        <!-- Section de Contrôle -->
+        <div class="control-panel">
+            <div class="control-group">
+                <label for="nb_days">Nombre de jours:</label>
+                <input type="number" id="nb_days" min="30" max="365" value="100">
+            </div>
+            <div class="control-group">
+                <label for="initial_price">Prix initial (USD):</label>
+                <input type="number" id="initial_price" value="45000" step="1000">
+            </div>
+            <div class="control-group">
+                <label for="volatility">Volatilité:</label>
+                <input type="number" id="volatility" value="0.02" step="0.01" min="0.01" max="0.1">
+            </div>
+            <div class="control-group">
+                <label for="max_iterations">Max itérations:</label>
+                <input type="number" id="max_iterations" value="100" min="10" max="1000">
+            </div>
+            <div class="control-group">
+                <label for="tolerance">Tolérance:</label>
+                <input type="number" id="tolerance" value="1e-6" step="1e-7">
+            </div>
+            <div class="control-group">
+                <label for="omega">Omega (SOR): <span id="omega_value">1.5</span></label>
+                <input type="range" id="omega" min="0.1" max="2.0" step="0.1" value="1.5">
+            </div>
+        </div>
+
+        <!-- Boutons d'Action Séquencés -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="generateData()">1️⃣ Générer Données</button>
+            <button class="btn btn-secondary" onclick="constructSystem()">2️⃣ Construire A,b</button>
+            <button class="btn btn-secondary" onclick="applyLeastSquares()">3️⃣ Moindres Carrés</button>
+            <button class="btn btn-success" onclick="solveJacobi()">4️⃣ Jacobi</button>
+            <button class="btn btn-success" onclick="solveGaussSeidel()">5️⃣ Gauss-Seidel</button>
+            <button class="btn btn-success" onclick="solveSOR()">6️⃣ SOR</button>
+            <button class="btn btn-info" onclick="compareMethods()">📈 Comparer</button>
+        </div>
+
+        <!-- Indicateur de Statut -->
+        <div id="status" class="status"></div>
+
+        <!-- Tabs Nav -->
+        <div class="tabs-nav">
+            <button class="tab-button active" onclick="switchTab('overview')">📊 Vue d'Ensemble</button>
+            <button class="tab-button" onclick="switchTab('system')">🔢 Système Linéaire</button>
+            <button class="tab-button" onclick="switchTab('jacobi')">🔄 Jacobi</button>
+            <button class="tab-button" onclick="switchTab('gauss-seidel')">🔄 Gauss-Seidel</button>
+            <button class="tab-button" onclick="switchTab('sor')">🔄 SOR</button>
+            <button class="tab-button" onclick="switchTab('comparison')">📈 Comparaison</button>
+        </div>
+
+        <!-- Contenu des Tabs -->
+        <div class="tabs-content">
+            <!-- Tab: Vue d'Ensemble -->
+            <div id="overview" class="tab-content active">
+                <h2>📊 Vue d'Ensemble Bitcoin</h2>
+                <div id="overview_chart" class="chart-container"></div>
+                <div id="overview_stats" class="stats-grid"></div>
+            </div>
+
+            <!-- Tab: Système Linéaire -->
+            <div id="system" class="tab-content">
+                <h2>🔢 Système Linéaire & Moindres Carrés</h2>
+                <div id="system_chart" class="chart-container"></div>
+                <div id="least_squares_chart" class="chart-container" style="display:none;"></div>
+            </div>
+
+            <!-- Tab: Jacobi -->
+            <div id="jacobi" class="tab-content">
+                <h2>🔄 Méthode de Jacobi</h2>
+                <div id="jacobi_info" class="info-box"></div>
+                <div id="jacobi_chart" class="chart-container"></div>
+            </div>
+
+            <!-- Tab: Gauss-Seidel -->
+            <div id="gauss-seidel" class="tab-content">
+                <h2>🔄 Méthode de Gauss-Seidel</h2>
+                <div id="gauss-seidel_info" class="info-box"></div>
+                <div id="gauss-seidel_chart" class="chart-container"></div>
+            </div>
+
+            <!-- Tab: SOR -->
+            <div id="sor" class="tab-content">
+                <h2>🔄 Méthode SOR</h2>
+                <div id="sor_info" class="info-box"></div>
+                <div id="sor_chart" class="chart-container"></div>
+            </div>
+
+            <!-- Tab: Comparaison -->
+            <div id="comparison" class="tab-content">
+                <h2>📈 Comparaison & Convergence</h2>
+                <div id="comparison_chart" class="chart-container"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Projet d'Analyse Numérique - 1ING 2025/2026<br>
+            Honsi Hadil • Sebai Arij • Hanafi Balkis<br>
+            Made with love ❤️</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
