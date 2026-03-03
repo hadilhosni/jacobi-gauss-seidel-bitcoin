@@ -8,9 +8,18 @@ Application d'analyse Bitcoin avec méthodes numériques (Jacobi, Gauss-Seidel, 
 
 **Python 3.7+** - [Télécharger ici](https://www.python.org/)
 
-Installer les dépendances :
+Installer les dépendances (ouvrir CMD ou PowerShell ou Terminal) :
 ```bash
 pip install -r requirements.txt
+```
+
+**💡 Si `pip` ne fonctionne pas, essayez :**
+```bash
+python -m pip install -r requirements.txt
+```
+ou
+```bash
+py -m pip install -r requirements.txt
 ```
 
 ---
